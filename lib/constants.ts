@@ -1,0 +1,2 @@
+export const FREE_SHIPPING_THRESHOLD = 75
+export const MAX_LINE_QUANTITY = 10
