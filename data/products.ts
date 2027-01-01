@@ -1,0 +1,157 @@
+import type { Product } from "@/types/catalog"
+
+export const products: Product[] = [
+  {
+    id: "aria-wireless-headphones",
+    slug: "aria-wireless-headphones",
+    name: "Aria Wireless Headphones",
+    category: "audio",
+    vendorId: "northwind-audio",
+    price: 249,
+    rating: 4.9,
+    reviewCount: 312,
+    image: "/images/products/aria-headphones.png",
+    imageAlt: "Matte black over-ear wireless headphones leaning against a travertine block",
+    badge: "New",
+    summary: "Adaptive noise cancelling, 40-hour battery and memory-foam cushions in a recycled-fibre shell.",
+    inStock: true,
+    isTrending: true,
+  },
+  {
+    id: "drift-portable-speaker",
+    slug: "drift-portable-speaker",
+    name: "Drift Portable Speaker",
+    category: "audio",
+    vendorId: "northwind-audio",
+    price: 129,
+    rating: 4.7,
+    reviewCount: 184,
+    image: "/images/products/drift-speaker.png",
+    imageAlt: "Charcoal fabric portable speaker with a walnut top plate and leather loop",
+    summary: "Twelve hours of room-filling sound in a woven, weather-resistant body.",
+    inStock: true,
+    isBestSeller: true,
+    bestSellerRank: 3,
+    soldThisMonth: 860,
+  },
+  {
+    id: "sora-vase-set",
+    slug: "sora-vase-set",
+    name: "Sora Stoneware Vase Set",
+    category: "home-living",
+    vendorId: "sora-studio",
+    price: 92,
+    rating: 4.8,
+    reviewCount: 141,
+    image: "/images/products/sora-vase-set.png",
+    imageAlt: "Three wheel-thrown speckled stoneware vases in cream, sand and terracotta",
+    badge: "Handmade",
+    summary: "Three wheel-thrown vases in a speckled cream glaze — no two sets are alike.",
+    inStock: true,
+    isTrending: true,
+  },
+  {
+    id: "kobo-pour-over-carafe",
+    slug: "kobo-pour-over-carafe",
+    name: "Kōbo Pour-Over Carafe",
+    category: "home-living",
+    vendorId: "sora-studio",
+    price: 68,
+    compareAtPrice: 78,
+    rating: 4.7,
+    reviewCount: 96,
+    image: "/images/products/kobo-carafe.png",
+    imageAlt: "Hand-thrown cream ceramic pour-over carafe with a wooden collar and matching cup",
+    summary: "A hand-thrown carafe and cup for slow mornings, finished in speckled cream glaze.",
+    inStock: true,
+    isBestSeller: true,
+    bestSellerRank: 4,
+    soldThisMonth: 730,
+  },
+  {
+    id: "lumen-brass-task-lamp",
+    slug: "lumen-brass-task-lamp",
+    name: "Lumen Brass Task Lamp",
+    category: "lighting",
+    vendorId: "atelier-lumen",
+    price: 168,
+    compareAtPrice: 198,
+    rating: 4.9,
+    reviewCount: 208,
+    image: "/images/products/lumen-lamp.png",
+    imageAlt: "Brushed-brass table lamp with a sand linen shade and dark walnut base",
+    badge: "Editor's pick",
+    summary: "Solid brass and walnut with a linen shade that throws a warm, even glow.",
+    inStock: true,
+    isTrending: true,
+  },
+  {
+    id: "halden-walnut-side-table",
+    slug: "halden-walnut-side-table",
+    name: "Halden Walnut Side Table",
+    category: "furniture",
+    vendorId: "atelier-lumen",
+    price: 349,
+    rating: 4.8,
+    reviewCount: 73,
+    image: "/images/products/halden-side-table.png",
+    imageAlt: "Compact solid walnut side table with tapered legs and a lower shelf",
+    summary: "Solid walnut joinery with tapered legs and a shelf for the things you reach for daily.",
+    inStock: true,
+    isBestSeller: true,
+    bestSellerRank: 2,
+    soldThisMonth: 410,
+  },
+  {
+    id: "ridge-28l-daypack",
+    slug: "ridge-28l-daypack",
+    name: "Ridge 28L Daypack",
+    category: "outdoors",
+    vendorId: "field-forge",
+    price: 158,
+    rating: 4.9,
+    reviewCount: 402,
+    image: "/images/products/ridge-daypack.png",
+    imageAlt: "Olive waxed canvas daypack with leather straps and brass buckles",
+    badge: "Bestseller",
+    summary: "Waxed canvas, vegetable-tanned leather and brass hardware, built for a decade of commutes.",
+    inStock: true,
+    isBestSeller: true,
+    bestSellerRank: 1,
+    soldThisMonth: 1240,
+  },
+  {
+    id: "forge-linen-overshirt",
+    slug: "forge-linen-overshirt",
+    name: "Forge Linen Overshirt",
+    category: "apparel",
+    vendorId: "field-forge",
+    price: 184,
+    compareAtPrice: 214,
+    rating: 4.8,
+    reviewCount: 256,
+    image: "/images/products/forge-overshirt.png",
+    imageAlt: "Oat-beige heavy linen overshirt jacket with dark horn buttons",
+    summary: "Heavyweight European linen with horn buttons — softens with every wash.",
+    inStock: true,
+    isTrending: true,
+  },
+]
+
+export function getProductById(id: string) {
+  return products.find((product) => product.id === id)
+}
+
+export function getProductBySlug(slug: string) {
+  return products.find((product) => product.slug === slug)
+}
+
+export function getTrendingProducts() {
+  return products.filter((product) => product.isTrending)
+}
+
+export function getBestSellerProducts() {
+  return products
+    .filter((product) => product.isBestSeller)
+    .sort((a, b) => (a.bestSellerRank ?? 0) - (b.bestSellerRank ?? 0))
+}
